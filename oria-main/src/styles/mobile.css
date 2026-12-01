@@ -4125,8 +4125,8 @@ body.dark-theme .mobile-souq-cat-pill.active {
    2. COMPACT DARK METALS TICKER BANNER (Gold 18K & Silver 1000)
    -------------------------------------------------------------------------- */
 .mobile-souq-metals-banner {
-  margin: 12px 14px 14px;
-  padding: 12px 14px;
+  margin: 12px 12px 14px;
+  padding: 11px 10px;
   border-radius: 18px;
   background: linear-gradient(135deg, #161C29 0%, #20283A 55%, #161D2B 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -4134,7 +4134,7 @@ body.dark-theme .mobile-souq-cat-pill.active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
   user-select: none;
   position: relative;
@@ -4191,7 +4191,7 @@ body.dark-theme .mobile-souq-cat-pill.active {
 }
 
 .souq-live-time {
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 600;
   color: #94A3B8;
   letter-spacing: 0.1px;
@@ -4201,7 +4201,7 @@ body.dark-theme .mobile-souq-cat-pill.active {
 .souq-metal-col {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
   z-index: 1;
 }
@@ -4215,7 +4215,7 @@ body.dark-theme .mobile-souq-cat-pill.active {
 }
 
 .souq-metal-label {
-  font-size: 0.64rem;
+  font-size: 0.61rem;
   font-weight: 700;
   white-space: nowrap;
   line-height: 1.15;
@@ -4237,7 +4237,7 @@ body.dark-theme .mobile-souq-cat-pill.active {
 }
 
 .souq-metal-val {
-  font-size: 1.08rem;
+  font-size: 1.02rem;
   font-weight: 900;
   line-height: 1;
   font-family: system-ui, -apple-system, 'Cairo', sans-serif;
@@ -4253,13 +4253,13 @@ body.dark-theme .mobile-souq-cat-pill.active {
 }
 
 .souq-metal-unit {
-  font-size: 0.66rem;
+  font-size: 0.63rem;
   font-weight: 700;
   color: #CBD5E1;
 }
 
 .souq-gold-bars-img {
-  width: 34px;
+  width: 28px;
   height: auto;
   display: block;
   flex-shrink: 0;
@@ -4267,8 +4267,8 @@ body.dark-theme .mobile-souq-cat-pill.active {
 }
 
 .souq-metal-graphic {
-  width: 32px;
-  height: 26px;
+  width: 26px;
+  height: 22px;
   flex-shrink: 0;
   filter: drop-shadow(0 2px 6px rgba(203, 213, 225, 0.25));
 }
