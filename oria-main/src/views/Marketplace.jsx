@@ -86,7 +86,7 @@ export default function Marketplace({
   const [loading, setLoading] = useState(() => !cachedMarketplaceProducts);
   const [mobileViewMode, setMobileViewMode] = useState('grid'); // 'grid' (2 columns luxury mobile layout) or 'list'
   const [showDesktopFilters, setShowDesktopFilters] = useState(true);
-  const [gridDensity, setGridDensity] = useState('compact'); // 'compact' (dense: more items) or 'standard'
+  const [gridDensity, setGridDensity] = useState('standard'); // 'standard' (spacious luxury web boutique) or 'compact'
 
   const isFetchingRef = useRef(false);
 

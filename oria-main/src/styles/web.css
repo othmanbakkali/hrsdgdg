@@ -5151,3 +5151,642 @@ input.auth-phone-input {
   margin-top: 10px;
   animation: shake 0.3s ease;
 }
+
+
+/* ==========================================================================
+   LUXURY WEB BOUTIQUE PRODUCT SHOWCASE & CARDS (2026)
+   Spacious responsive grid, inset framed photography, hover carousel,
+   frosted badges, golden pricing hierarchy, and full dark-mode harmony.
+   ========================================================================== */
+
+/* Elevated desktop layout & filter panel breathing room */
+.marketplace-layout {
+  grid-template-columns: 265px 1fr;
+  gap: 24px;
+}
+
+.filters-panel {
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid rgba(196, 155, 67, 0.24);
+  box-shadow: 0 8px 28px rgba(45, 35, 15, 0.05);
+}
+
+/* Polished Desktop Grid Header Bar */
+.products-grid-header {
+  border-radius: 18px;
+  padding: 13px 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(196, 155, 67, 0.24);
+  box-shadow: 0 6px 22px rgba(45, 35, 15, 0.045);
+}
+
+/* Spacious, balanced multi-column desktop grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 20px;
+}
+
+.products-grid.density-standard {
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 22px;
+}
+
+.products-grid.density-compact {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* Luxury Boutique Web Product Card */
+.web-luxury-card.avito-white-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1px solid rgba(212, 196, 168, 0.45);
+  border-top: 1px solid rgba(212, 196, 168, 0.45);
+  box-shadow: 0 6px 22px rgba(48, 36, 14, 0.055);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease;
+}
+
+.web-luxury-card.avito-white-card.first-hand,
+.web-luxury-card.avito-white-card.second-hand {
+  border-top: 1px solid rgba(212, 196, 168, 0.45);
+}
+
+.web-luxury-card.avito-white-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(196, 155, 67, 0.72);
+  box-shadow: 0 18px 40px rgba(48, 36, 14, 0.11), 0 0 0 1px rgba(196, 155, 67, 0.25);
+}
+
+.web-luxury-card.sold-card {
+  opacity: 0.85;
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+[data-theme="dark"] .web-luxury-card.avito-white-card,
+body.dark-theme .web-luxury-card.avito-white-card {
+  background: #161A25;
+  border-color: rgba(212, 175, 55, 0.2);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+
+[data-theme="dark"] .web-luxury-card.avito-white-card:hover,
+body.dark-theme .web-luxury-card.avito-white-card:hover {
+  border-color: rgba(212, 175, 55, 0.6);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(212, 175, 55, 0.25);
+}
+
+/* 1. Inset Framed Photo Container */
+.web-card-media-shell {
+  padding: 9px 9px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.web-card-media-frame.gallery-main-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #EFEAE1;
+}
+
+[data-theme="dark"] .web-card-media-frame.gallery-main-photo-wrap,
+body.dark-theme .web-card-media-frame.gallery-main-photo-wrap {
+  background: #0E1118;
+}
+
+.web-card-photo.gallery-main-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.web-luxury-card:hover .web-card-photo {
+  transform: scale(1.06);
+}
+
+.web-luxury-card.sold-card .web-card-photo {
+  filter: grayscale(0.6);
+}
+
+.web-card-photo-vignette {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 44%;
+  background: linear-gradient(to top, rgba(15, 18, 28, 0.34) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Carousel Arrows (Appear smoothly on hover) */
+.web-card-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%) scale(0.92);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #1E2430;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
+  direction: ltr;
+}
+
+.web-card-nav-arrow.arrow-left {
+  left: 8px;
+}
+
+.web-card-nav-arrow.arrow-right {
+  right: 8px;
+}
+
+.web-luxury-card:hover .web-card-nav-arrow {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.web-card-nav-arrow:hover {
+  background: #FFFFFF;
+  color: #B48426;
+  transform: translateY(-50%) scale(1.08) !important;
+}
+
+/* Top-Start Status Pills */
+.web-card-top-badges {
+  position: absolute;
+  top: 9px;
+  inset-inline-start: 9px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 3;
+}
+
+.web-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+}
+
+.web-status-pill.is-sale {
+  background: #F4DC82;
+  color: #4D370A;
+}
+
+.web-status-pill.is-auction {
+  background: #6D1B2D;
+  color: #FFFFFF;
+}
+
+.web-status-pill.is-sold {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.web-discount-pill {
+  background: #B48426;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 7px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+/* Top-End Frosted Favorite Heart Button */
+.web-card-fav-btn {
+  position: absolute;
+  top: 9px;
+  inset-inline-end: 9px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  padding: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s ease;
+}
+
+.web-card-fav-btn:hover {
+  transform: scale(1.12);
+  background: #FFFFFF;
+}
+
+.web-card-fav-btn:active {
+  transform: scale(0.92);
+}
+
+/* Floating Carousel Dots */
+.web-card-dots {
+  position: absolute;
+  bottom: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(15, 18, 28, 0.52);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+.web-card-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.web-card-dot.active {
+  width: 14px;
+  background: #F4DC82;
+}
+
+/* Bottom-Start Condition Chip */
+.web-card-condition-chip {
+  position: absolute;
+  bottom: 9px;
+  inset-inline-start: 9px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 3;
+  max-width: 52%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.web-card-condition-chip.is-new {
+  background: rgba(255, 255, 255, 0.9);
+  color: #3D311E;
+}
+
+.web-card-condition-chip.is-second {
+  background: rgba(16, 185, 129, 0.9);
+  color: #FFFFFF;
+}
+
+/* Bottom-End Photo & Video Counters */
+.web-card-media-counters {
+  position: absolute;
+  bottom: 9px;
+  inset-inline-end: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 3;
+}
+
+.web-media-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(18, 22, 34, 0.76);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.web-media-pill.is-video {
+  background: rgba(180, 132, 38, 0.92);
+  padding: 4px 6px;
+}
+
+/* 2. Boutique Card Body */
+.web-card-body {
+  padding: 13px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.web-card-title-wrap {
+  margin: 0;
+  min-width: 0;
+}
+
+.web-card-title-btn {
+  display: -webkit-box;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #1A1713;
+  text-align: start;
+  line-height: 1.38;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 2.76em;
+  transition: color 0.2s ease;
+}
+
+.web-luxury-card:hover .web-card-title-btn {
+  color: #B48426;
+}
+
+[data-theme="dark"] .web-card-title-btn,
+body.dark-theme .web-card-title-btn {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .web-luxury-card:hover .web-card-title-btn,
+body.dark-theme .web-luxury-card:hover .web-card-title-btn {
+  color: #F4DC82;
+}
+
+/* Specs Row (Weight & Purity) */
+.web-card-specs-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.web-spec-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.web-spec-chip.is-weight {
+  background: #FAF6EE;
+  border: 1px solid rgba(196, 155, 67, 0.28);
+  color: #423522;
+}
+
+.web-spec-chip.is-weight svg {
+  color: #B48426;
+}
+
+.web-spec-chip.is-purity {
+  background: #F4F5F7;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  color: #525B69;
+}
+
+[data-theme="dark"] .web-spec-chip.is-weight,
+body.dark-theme .web-spec-chip.is-weight {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.28);
+  color: #F3DC9B;
+}
+
+[data-theme="dark"] .web-spec-chip.is-purity,
+body.dark-theme .web-spec-chip.is-purity {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #CBD5E1;
+}
+
+/* Hero Price Row + Price Per Gram */
+.web-card-price-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 4px 0 2px;
+}
+
+.web-card-price-main {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #B48426;
+}
+
+.web-luxury-card.sold-card .web-card-price-main {
+  color: #64748B;
+}
+
+.web-price-value {
+  font-size: 1.28rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.3px;
+  font-family: system-ui, -apple-system, 'Cairo', sans-serif;
+}
+
+.web-price-currency {
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.web-price-old {
+  font-size: 0.76rem;
+  color: #94A3B8;
+  text-decoration: line-through;
+  font-weight: 600;
+  margin-inline-start: 4px;
+}
+
+.web-price-per-gram-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(196, 155, 67, 0.13);
+  border: 1px solid rgba(196, 155, 67, 0.25);
+  color: #9A6F1D;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .web-price-per-gram-pill,
+body.dark-theme .web-price-per-gram-pill {
+  background: rgba(212, 175, 55, 0.16);
+  border-color: rgba(212, 175, 55, 0.3);
+  color: #F4DC82;
+}
+
+/* Footer: City, Time, Seller & WhatsApp */
+.web-card-footer {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(214, 200, 176, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+[data-theme="dark"] .web-card-footer,
+body.dark-theme .web-card-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.web-card-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.web-card-location-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: #575046;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.web-card-location-line svg {
+  color: #B48426;
+  flex-shrink: 0;
+}
+
+.web-meta-dot {
+  opacity: 0.4;
+}
+
+.web-card-time {
+  color: #847B70;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+
+.web-card-seller-name {
+  font-size: 0.72rem;
+  color: #847B70;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .web-card-location-line,
+body.dark-theme .web-card-location-line {
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .web-card-time,
+[data-theme="dark"] .web-card-seller-name,
+body.dark-theme .web-card-time,
+body.dark-theme .web-card-seller-name {
+  color: #94A3B8;
+}
+
+/* Sleek WhatsApp Action Button */
+.web-card-whatsapp-btn {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.web-card-whatsapp-btn.is-active {
+  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  color: #FFFFFF;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.32);
+}
+
+.web-card-whatsapp-btn.is-active:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.45);
+}
+
+.web-card-whatsapp-btn.is-disabled {
+  background: #E2E8F0;
+  color: #94A3B8;
+  cursor: not-allowed;
+}
+
+[data-theme="dark"] .web-card-whatsapp-btn.is-disabled,
+body.dark-theme .web-card-whatsapp-btn.is-disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: #64748B;
+}
+
+/* Density Compact Refinements on Desktop */
+.products-grid.density-compact .web-card-body {
+  padding: 10px 12px 12px;
+  gap: 6px;
+}
+
+.products-grid.density-compact .web-card-title-btn {
+  font-size: 0.9rem;
+}
+
+.products-grid.density-compact .web-price-value {
+  font-size: 1.12rem;
+}
