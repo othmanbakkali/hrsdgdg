@@ -1117,21 +1117,20 @@
    5. MOBILE PRODUCT FEED & 2-COLUMN GRID
    -------------------------------------------------------------------------- */
 .mobile-avito-products-container {
+  display: none;
   padding: 8px 8px 85px;
   width: 100%;
 }
 
 .mobile-avito-products-container.mode-list,
 .mobile-avito-products-container:not(.mode-grid) {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 10px !important;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .mobile-avito-products-container.mode-grid {
-  display: grid !important;
-  grid-template-columns: repeat(2, 1fr) !important;
-  gap: 8px !important;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
 /* Compact Card inside 2-Col Mobile Grid */
@@ -4284,10 +4283,42 @@ body.dark-theme .mobile-souq-cat-pill.active {
    3. MOBILE SECTION HEADER ("أحدث العروض" + "عرض الكل")
    -------------------------------------------------------------------------- */
 .mobile-souq-section-header {
-  display: flex !important;
+  display: none;
   align-items: center;
   justify-content: space-between;
   padding: 2px 14px 8px;
+}
+
+@media (max-width: 900px) {
+  .mobile-souq-section-header {
+    display: flex !important;
+  }
+}
+
+.iphone-screen-content .mobile-souq-section-header {
+  display: flex !important;
+}
+
+/* Hard guard: never leak mobile-only blocks onto desktop outside iPhone simulator */
+@media (min-width: 901px) {
+  .show-on-mobile-only,
+  .mobile-avito-products-container,
+  .mobile-souq-section-header,
+  .mobile-pagination-section {
+    display: none !important;
+  }
+  .iphone-screen-content .show-on-mobile-only {
+    display: block !important;
+  }
+  .iphone-screen-content .mobile-souq-section-header {
+    display: flex !important;
+  }
+  .iphone-screen-content .mobile-avito-products-container.mode-grid {
+    display: grid !important;
+  }
+  .iphone-screen-content .mobile-avito-products-container.mode-list {
+    display: flex !important;
+  }
 }
 
 .souq-section-title-group {
