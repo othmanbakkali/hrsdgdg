@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { matchProduct, scoreProductRelevance } from '../utils/searchEngine';
 import { isSameCity, getCityDisplayName } from '../utils/moroccanCities';
 import MobileProductCard from '../components/mobile/MobileProductCard';
+import MobileGoldBanner from '../components/mobile/MobileGoldBanner';
 import ProductCard from '../components/ProductCard';
 import GoldPriceCard from '../components/GoldPriceCard';
 import { API_URL } from '../config/api';
@@ -83,7 +84,7 @@ export default function Marketplace({
   const [products, setProducts] = useState(() => cachedMarketplaceProducts || []);
   const [categories, setCategories] = useState(() => cachedMarketplaceCategories || []);
   const [loading, setLoading] = useState(() => !cachedMarketplaceProducts);
-  const [mobileViewMode, setMobileViewMode] = useState('list'); // 'list' (1 article per line, Amazon/Temu mobile style) or 'grid' (2 columns)
+  const [mobileViewMode, setMobileViewMode] = useState('grid'); // 'grid' (2 columns luxury mobile layout) or 'list'
   const [showDesktopFilters, setShowDesktopFilters] = useState(true);
   const [gridDensity, setGridDensity] = useState('compact'); // 'compact' (dense: more items) or 'standard'
 
@@ -278,8 +279,13 @@ export default function Marketplace({
 
   return (
     <div className="marketplace-container">
-      {/* 1. OFFICIAL LIVE GOLD RATE BANNER (DISPLAYED ON MOBILE & DESKTOP) */}
-      <div className="gold-ribbon-placement-container" style={{ padding: '0 16px', maxWidth: '1400px', margin: '4px auto 14px', width: '100%', boxSizing: 'border-box' }}>
+      {/* 1A. MOBILE COMPACT DARK GOLD & SILVER TICKER BANNER */}
+      <div className="show-on-mobile-only">
+        <MobileGoldBanner onOpenHistoryModal={(metal) => onOpenGoldModal && onOpenGoldModal(metal)} />
+      </div>
+
+      {/* 1B. DESKTOP OFFICIAL LIVE GOLD RATE BANNER */}
+      <div className="gold-ribbon-placement-container hide-on-mobile" style={{ padding: '0 16px', maxWidth: '1400px', margin: '4px auto 14px', width: '100%', boxSizing: 'border-box' }}>
         <GoldPriceCard onOpenHistoryModal={(metal) => onOpenGoldModal && onOpenGoldModal(metal)} />
       </div>
 
@@ -760,7 +766,48 @@ export default function Marketplace({
             </div>
           ) : (
             <>
-              {/* MOBILE FEED (Avito Grid 2 Col or List) */}
+              {/* MOBILE SECTION HEADER: أحدث العروض + عرض الكل */}
+              <div className="mobile-souq-section-header show-on-mobile-only" dir={isRtl ? 'rtl' : 'ltr'}>
+                <div className="souq-section-title-group">
+                  <span className="souq-section-diamond-circle" aria-hidden="true">
+                    <svg width="16" height="15" viewBox="0 0 36 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <polygon points="10,5 26,5 32,12 18,28 4,12" fill="#CFA144" stroke="#9B711C" strokeWidth="1.2" />
+                      <polygon points="10,5 26,5 22,12 14,12" fill="#FFF1BD" opacity="0.6" />
+                      <line x1="4" y1="12" x2="32" y2="12" stroke="#FFF6D8" strokeWidth="1" opacity="0.75" />
+                    </svg>
+                  </span>
+                  <h2 className="souq-section-heading">
+                    {selectedCategory
+                      ? (() => {
+                          const catObj = categories.find(c => c.id === selectedCategory);
+                          return catObj ? ((lang === 'ar' && catObj.nom_ar) ? catObj.nom_ar : (catObj.nom_fr || catObj.nom)) : (lang === 'ar' ? 'أحدث العروض' : 'Dernières offres');
+                        })()
+                      : (saleUniverse === 'AUCTION'
+                        ? (lang === 'ar' ? 'مزادات مباشرة' : 'Enchères en direct')
+                        : (lang === 'ar' ? 'أحدث العروض' : 'Dernières offres'))}
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  className="souq-section-view-all"
+                  onClick={() => {
+                    const hasActiveFilter = Boolean(selectedCategory || searchQuery || selectedCity || dealsOnly || saleUniverse !== 'ALL' || priceMax < 35000);
+                    if (hasActiveFilter) {
+                      resetAllFilters();
+                    } else {
+                      setMobileVisibleCount(sortedProducts.length);
+                    }
+                  }}
+                >
+                  <span>{lang === 'ar' ? 'عرض الكل' : 'Voir tout'}</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    {isRtl ? <polyline points="15 18 9 12 15 6" /> : <polyline points="9 18 15 12 9 6" />}
+                  </svg>
+                </button>
+              </div>
+
+              {/* MOBILE FEED (2-Column Luxury Grid matching mockup) */}
               <div className={`mobile-avito-products-container ${mobileViewMode === 'list' ? 'mode-list' : 'mode-grid'} show-on-mobile-only`}>
                 {mobileDisplayProducts.map(product => (
                   <MobileProductCard 

@@ -3,95 +3,148 @@ import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
 
 export default function MobileBottomNav({
-  activeTab, // 'home', 'explore', 'sell', 'account'
+  activeTab, // 'home', 'explore', 'sell', 'chat', 'account'
   onChangeTab,
   onOpenSell,
   onOpenFinder,
+  onOpenFilterSheet,
+  onOpenChat,
   onOpenMobileApp
 }) {
   const { user } = useAuth();
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const isAr = lang === 'ar';
 
   return (
-    <nav className="mobile-avito-bottom-nav" dir={isAr ? 'rtl' : 'ltr'} aria-label={isAr ? "شريط التنقل السفلي" : "Navigation mobile"}>
-      {/* 1. Home / Accueil */}
-      <button 
+    <nav className="mobile-avito-bottom-nav mobile-souq-bottom-nav" dir={isAr ? 'rtl' : 'ltr'} aria-label={isAr ? 'شريط التنقل السفلي' : 'Navigation mobile'}>
+      {/* 1. الرئيسية / Accueil */}
+      <button
         type="button"
         className={`mobile-nav-item ${activeTab === 'home' ? 'active' : ''}`}
         onClick={() => onChangeTab('home')}
-        aria-label={t('home')}
+        aria-label={isAr ? 'الرئيسية' : 'Accueil'}
       >
         <span className="nav-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill={activeTab === 'home' ? 'var(--primary-gold)' : 'none'} stroke={activeTab === 'home' ? 'var(--primary-gold)' : '#64748b'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill={activeTab === 'home' ? '#B98C2F' : 'none'}
+            stroke={activeTab === 'home' ? '#B98C2F' : '#57606F'}
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M3 10.2L12 3l9 7.2V20a1.5 1.5 0 0 1-1.5 1.5H15v-6.5h-6v6.5H4.5A1.5 1.5 0 0 1 3 20v-9.8z" />
           </svg>
         </span>
-        <span className="nav-text">{t('home')}</span>
+        <span className="nav-text">{isAr ? 'الرئيسية' : 'Accueil'}</span>
       </button>
 
-      {/* 2. Explorer / Finder */}
-      <button 
+      {/* 2. البحث / Recherche */}
+      <button
         type="button"
         className={`mobile-nav-item ${activeTab === 'explore' ? 'active' : ''}`}
         onClick={() => {
           onChangeTab('explore');
-          if (onOpenFinder) onOpenFinder();
+          if (onOpenFilterSheet) {
+            onOpenFilterSheet();
+          } else if (onOpenFinder) {
+            onOpenFinder();
+          }
         }}
-        aria-label={t('search')}
+        aria-label={isAr ? 'البحث' : 'Recherche'}
       >
         <span className="nav-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={activeTab === 'explore' ? 'var(--primary-gold)' : '#64748b'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={activeTab === 'explore' ? '#B98C2F' : '#57606F'}
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <circle cx="11" cy="11" r="7.5" />
+            <line x1="20.5" y1="20.5" x2="16.4" y2="16.4" />
           </svg>
         </span>
-        <span className="nav-text">{t('search')}</span>
+        <span className="nav-text">{isAr ? 'البحث' : 'Recherche'}</span>
       </button>
 
-      {/* 3. Mobile App (Android APK & iPhone) */}
-      <button 
+      {/* 3. إضافة عرض / Publier (Prominent Center Gold FAB) */}
+      <button
         type="button"
-        className="mobile-nav-item"
-        onClick={() => onOpenMobileApp && onOpenMobileApp()}
-        aria-label={isAr ? 'تطبيق الهاتف (أندرويد وآيفون)' : "Application Mobile (Android & iPhone)"}
-        title={isAr ? 'تطبيق الهاتف (أندرويد وآيفون)' : "Application Mobile (Android & iPhone)"}
+        className="mobile-nav-item mobile-nav-publish-item"
+        onClick={() => onOpenSell && onOpenSell()}
+        aria-label={isAr ? 'إضافة عرض' : 'Publier'}
       >
-        <span className="nav-icon-wrap" style={{ position: 'relative' }}>
-          <span style={{ fontSize: '1.25rem' }}>📲</span>
-          <span style={{
-            position: 'absolute',
-            top: '-3px',
-            right: '-6px',
-            background: 'var(--primary-gold)',
-            color: '#0B0C10',
-            fontSize: '0.52rem',
-            fontWeight: 800,
-            borderRadius: '6px',
-            padding: '1px 3px',
-            lineHeight: 1
-          }}>APK</span>
+        <span className="mobile-souq-fab-circle" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
         </span>
-        <span className="nav-text" style={{ color: 'var(--primary-gold)', fontWeight: 700 }}>
-          {isAr ? 'التطبيق' : 'App'}
-        </span>
+        <span className="nav-text mobile-souq-fab-label">{isAr ? 'إضافة عرض' : 'Publier'}</span>
       </button>
 
-      {/* 4. Mon Compte */}
-      <button 
+      {/* 4. المراسلة / Messages */}
+      <button
+        type="button"
+        className={`mobile-nav-item ${activeTab === 'chat' ? 'active' : ''}`}
+        onClick={() => {
+          if (onOpenChat) {
+            onOpenChat();
+          } else {
+            onChangeTab('chat');
+          }
+        }}
+        aria-label={isAr ? 'المراسلة' : 'Messages'}
+      >
+        <span className="nav-icon-wrap">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={activeTab === 'chat' ? '#B98C2F' : '#57606F'}
+            strokeWidth="1.85"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            <circle cx="8.5" cy="12" r="0.8" fill={activeTab === 'chat' ? '#B98C2F' : '#57606F'} />
+            <circle cx="12" cy="12" r="0.8" fill={activeTab === 'chat' ? '#B98C2F' : '#57606F'} />
+            <circle cx="15.5" cy="12" r="0.8" fill={activeTab === 'chat' ? '#B98C2F' : '#57606F'} />
+          </svg>
+        </span>
+        <span className="nav-text">{isAr ? 'المراسلة' : 'Messages'}</span>
+      </button>
+
+      {/* 5. حسابي / Compte */}
+      <button
         type="button"
         className={`mobile-nav-item ${activeTab === 'account' ? 'active' : ''}`}
         onClick={() => onChangeTab('account')}
-        aria-label={user ? (user.nom.split(' ')[0] || t('account')) : t('account')}
+        aria-label={isAr ? 'حسابي' : 'Compte'}
       >
         <span className="nav-icon-wrap">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={activeTab === 'account' ? 'var(--primary-gold)' : '#64748b'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke={activeTab === 'account' ? '#B98C2F' : '#57606F'}
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
           </svg>
         </span>
-        <span className="nav-text">{user ? (user.nom.split(' ')[0] || t('account')) : t('account')}</span>
+        <span className="nav-text">{user ? (isAr ? 'حسابي' : (user.nom?.split(' ')[0] || 'Compte')) : (isAr ? 'حسابي' : 'Compte')}</span>
       </button>
     </nav>
   );

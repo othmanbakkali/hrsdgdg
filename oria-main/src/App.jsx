@@ -331,9 +331,10 @@ function MainLayout() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (tab === 'explore') {
       setActiveView('marketplace');
-      setIsFinderOpen(true);
     } else if (tab === 'sell') {
       setIsSellModalOpen(true);
+    } else if (tab === 'chat') {
+      setIsChatDrawerOpen(true);
     } else if (tab === 'account') {
       if (!user) {
         setIsAuthModalOpen(true);
@@ -378,6 +379,7 @@ function MainLayout() {
           onClearSearch={() => setSearchQuery('')}
           onOpenFilterSheet={() => setIsFilterSheetOpen(true)}
           activeFiltersCount={activeFiltersCount}
+          onOpenChat={() => setIsChatDrawerOpen(true)}
           onOpenAI={() => setIsAIOpen(true)}
           onOpenSell={() => setIsSellModalOpen(true)}
           onOpenGoldModal={() => setIsGoldModalOpen(true)}
@@ -809,6 +811,8 @@ function MainLayout() {
           onChangeTab={handleMobileNavTabChange}
           onOpenSell={() => setIsSellModalOpen(true)}
           onOpenFinder={() => setIsFinderOpen(true)}
+          onOpenFilterSheet={() => setIsFilterSheetOpen(true)}
+          onOpenChat={() => setIsChatDrawerOpen(true)}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
         />
       </div>

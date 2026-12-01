@@ -3776,3 +3776,966 @@ body.dark-theme .mobile-pages-summary {
   border: 1.5px solid transparent !important;
   background-clip: padding-box !important;
 }
+
+
+/* ==========================================================================
+   SOUQ AL-SAGHA LUXURY MOBILE REDESIGN (2026)
+   Warm ivory canvas, compact dark metals banner, inset 2-column boutique cards,
+   elevated center gold FAB bottom bar.
+   ========================================================================== */
+
+/* Warm luxury mobile page canvas */
+@media (max-width: 900px) {
+  body,
+  .main-app-wrapper,
+  .marketplace-container {
+    background-color: #F7F3EC !important;
+  }
+  [data-theme="dark"] body,
+  [data-theme="dark"] .main-app-wrapper,
+  [data-theme="dark"] .marketplace-container,
+  body.dark-theme,
+  body.dark-theme .main-app-wrapper,
+  body.dark-theme .marketplace-container {
+    background-color: #0F1117 !important;
+  }
+}
+
+.iphone-screen-content,
+.iphone-screen-content .main-app-wrapper,
+.iphone-screen-content .marketplace-container {
+  background-color: #F7F3EC !important;
+}
+[data-theme="dark"] .iphone-screen-content,
+[data-theme="dark"] .iphone-screen-content .main-app-wrapper,
+[data-theme="dark"] .iphone-screen-content .marketplace-container {
+  background-color: #0F1117 !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. MOBILE SOUQ HEADER (Brand + Pill Search + Category Pills)
+   -------------------------------------------------------------------------- */
+.mobile-souq-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(251, 248, 243, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: max(8px, env(safe-area-inset-top, 8px)) 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-bottom: 1px solid rgba(215, 200, 174, 0.32);
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  box-shadow: 0 4px 20px rgba(60, 45, 20, 0.04);
+  transition: box-shadow 0.25s ease, padding 0.25s ease;
+}
+
+.mobile-souq-header.is-scrolled {
+  padding-top: max(6px, env(safe-area-inset-top, 6px));
+  padding-bottom: 8px;
+  gap: 8px;
+  box-shadow: 0 6px 24px rgba(45, 32, 12, 0.08);
+}
+
+[data-theme="dark"] .mobile-souq-header,
+body.dark-theme .mobile-souq-header {
+  background: rgba(18, 21, 30, 0.96);
+  border-bottom-color: rgba(212, 175, 55, 0.22);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+}
+
+.mobile-souq-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  min-height: 44px;
+}
+
+.mobile-souq-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #1F242D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.18s ease, transform 0.15s ease;
+  touch-action: manipulation;
+}
+
+.mobile-souq-icon-btn:active {
+  transform: scale(0.9);
+  background: rgba(197, 155, 67, 0.12);
+}
+
+[data-theme="dark"] .mobile-souq-icon-btn,
+body.dark-theme .mobile-souq-icon-btn {
+  color: #F1F5F9;
+}
+
+.mobile-souq-bell-dot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #E11D48;
+  border: 1.5px solid #FBF8F3;
+}
+
+[data-theme="dark"] .mobile-souq-bell-dot,
+body.dark-theme .mobile-souq-bell-dot {
+  border-color: #12151E;
+}
+
+.mobile-souq-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease;
+}
+
+.mobile-souq-brand:active {
+  transform: scale(0.96);
+}
+
+.mobile-souq-diamond {
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(196, 152, 58, 0.3));
+}
+
+.mobile-souq-brand-name {
+  font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1.24rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #3A3021;
+  letter-spacing: -0.2px;
+}
+
+[data-theme="dark"] .mobile-souq-brand-name,
+body.dark-theme .mobile-souq-brand-name {
+  color: #F3DC9B;
+}
+
+/* Pill Search Bar */
+.mobile-souq-search-wrap {
+  padding: 0 14px;
+}
+
+.mobile-souq-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 14px;
+  background: #FFFFFF;
+  border: 1px solid #EAE2D5;
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(70, 52, 24, 0.045);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-souq-search-pill:focus-within {
+  border-color: #C79E46;
+  box-shadow: 0 0 0 3px rgba(199, 158, 70, 0.16);
+}
+
+[data-theme="dark"] .mobile-souq-search-pill,
+body.dark-theme .mobile-souq-search-pill {
+  background: #1B202D;
+  border-color: rgba(212, 175, 55, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.mobile-souq-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #1F242D;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .mobile-souq-search-icon,
+body.dark-theme .mobile-souq-search-icon {
+  color: #D4AF37;
+}
+
+.mobile-souq-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #1E1B16;
+}
+
+.mobile-souq-search-input::placeholder {
+  color: #8E877D;
+  font-weight: 500;
+}
+
+[data-theme="dark"] .mobile-souq-search-input,
+body.dark-theme .mobile-souq-search-input {
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .mobile-souq-search-input::placeholder,
+body.dark-theme .mobile-souq-search-input::placeholder {
+  color: #94A3B8;
+}
+
+.mobile-souq-search-clear {
+  background: rgba(142, 135, 125, 0.15);
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #57534E;
+  font-size: 0.72rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-souq-filter-inline {
+  position: relative;
+  background: transparent;
+  border: none;
+  color: #7A6F60;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.mobile-souq-filter-inline.has-filters {
+  color: #B48625;
+  background: rgba(197, 155, 67, 0.14);
+}
+
+.mobile-souq-filter-badge {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  min-width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #B88B2E;
+  color: #FFFFFF;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 3px;
+}
+
+/* Horizontal Category Pills Strip */
+.mobile-souq-cats-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 14px 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-souq-cats-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-souq-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #EAE2D5;
+  color: #2B241A;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(60, 45, 20, 0.035);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: manipulation;
+}
+
+.mobile-souq-cat-pill:active {
+  transform: scale(0.95);
+}
+
+.mobile-souq-cat-pill.active {
+  background: linear-gradient(135deg, #CFA653 0%, #B48936 100%);
+  border-color: #B48936;
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(180, 137, 54, 0.34);
+  padding: 0 18px;
+}
+
+[data-theme="dark"] .mobile-souq-cat-pill,
+body.dark-theme .mobile-souq-cat-pill {
+  background: #1B202D;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .mobile-souq-cat-pill.active,
+body.dark-theme .mobile-souq-cat-pill.active {
+  background: linear-gradient(135deg, #CFA653 0%, #B48936 100%);
+  border-color: #CFA653;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   2. COMPACT DARK METALS TICKER BANNER (Gold 18K & Silver 1000)
+   -------------------------------------------------------------------------- */
+.mobile-souq-metals-banner {
+  margin: 12px 14px 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #161C29 0%, #20283A 55%, #161D2B 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 24px rgba(16, 22, 36, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-souq-metals-banner:active {
+  transform: scale(0.985);
+}
+
+.mobile-souq-metals-banner::before {
+  content: '';
+  position: absolute;
+  top: -40%;
+  right: 28%;
+  width: 140px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(245, 198, 72, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.souq-metals-status-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.souq-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.34);
+  color: #34D399;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.souq-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
+  animation: pulseGoldGlow 2s infinite;
+}
+
+.souq-live-time {
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #94A3B8;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+.souq-metal-col {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  z-index: 1;
+}
+
+.souq-metal-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.souq-metal-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.15;
+}
+
+.souq-metal-label.gold {
+  color: #E7C46F;
+}
+
+.souq-metal-label.silver {
+  color: #CBD5E1;
+}
+
+.souq-metal-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.souq-metal-val {
+  font-size: 1.08rem;
+  font-weight: 900;
+  line-height: 1;
+  font-family: system-ui, -apple-system, 'Cairo', sans-serif;
+  letter-spacing: -0.3px;
+}
+
+.souq-metal-val.gold {
+  color: #F6D574;
+}
+
+.souq-metal-val.silver {
+  color: #FFFFFF;
+}
+
+.souq-metal-unit {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+
+.souq-gold-bars-img {
+  width: 34px;
+  height: auto;
+  display: block;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(245, 190, 50, 0.35));
+}
+
+.souq-metal-graphic {
+  width: 32px;
+  height: 26px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(203, 213, 225, 0.25));
+}
+
+.souq-metals-divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.14);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. MOBILE SECTION HEADER ("أحدث العروض" + "عرض الكل")
+   -------------------------------------------------------------------------- */
+.mobile-souq-section-header {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 14px 8px;
+}
+
+.souq-section-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.souq-section-diamond-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #EFE7D8;
+  border: 1px solid rgba(196, 155, 67, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .souq-section-diamond-circle,
+body.dark-theme .souq-section-diamond-circle {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.souq-section-heading {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #1D1A15;
+  line-height: 1.2;
+}
+
+[data-theme="dark"] .souq-section-heading,
+body.dark-theme .souq-section-heading {
+  color: #F8FAFC;
+}
+
+.souq-section-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+  color: #6B6256;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.souq-section-view-all:active {
+  color: #B48625;
+}
+
+[data-theme="dark"] .souq-section-view-all,
+body.dark-theme .souq-section-view-all {
+  color: #CBD5E1;
+}
+
+/* --------------------------------------------------------------------------
+   4. LUXURY 2-COLUMN MOBILE PRODUCT CARDS
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .mobile-avito-products-container.mode-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+    padding: 4px 12px 92px !important;
+  }
+}
+
+.iphone-screen-content .mobile-avito-products-container.mode-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  padding: 4px 12px 92px !important;
+}
+
+.mobile-souq-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(214, 200, 176, 0.38);
+  box-shadow: 0 5px 18px rgba(55, 42, 18, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+  min-width: 0;
+}
+
+.mobile-souq-card:active {
+  transform: scale(0.975);
+}
+
+.mobile-souq-card.is-sold {
+  opacity: 0.84;
+  border-color: rgba(220, 38, 38, 0.45);
+}
+
+[data-theme="dark"] .mobile-souq-card,
+body.dark-theme .mobile-souq-card {
+  background: #171B26;
+  border-color: rgba(212, 175, 55, 0.22);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+}
+
+.souq-card-media-wrap {
+  padding: 6px 6px 0;
+}
+
+.souq-card-media-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #EFEAE1;
+}
+
+.souq-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.mobile-souq-card.is-sold .souq-card-img {
+  filter: grayscale(0.55);
+}
+
+/* Top-Start Status Pill (Right in RTL) */
+.souq-card-badge {
+  position: absolute;
+  top: 7px;
+  inset-inline-start: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+
+.souq-card-badge.badge-auction {
+  background: #6D1B2D;
+  color: #FFFFFF;
+}
+
+.souq-card-badge.badge-sale {
+  background: #F4DC82;
+  color: #4D370A;
+}
+
+.souq-card-badge.badge-sold {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* Top-End Heart Favorite Button (Left in RTL) */
+.souq-card-fav-btn {
+  position: absolute;
+  top: 7px;
+  inset-inline-end: 7px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  padding: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease;
+}
+
+.souq-card-fav-btn:active {
+  transform: scale(0.86);
+}
+
+/* Bottom-End Photo Counter (Left in RTL) */
+.souq-card-photo-count {
+  position: absolute;
+  bottom: 7px;
+  inset-inline-end: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: rgba(20, 24, 34, 0.72);
+  backdrop-filter: blur(4px);
+  color: #FFFFFF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  z-index: 2;
+}
+
+/* Card Body */
+.souq-card-body {
+  padding: 9px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.souq-card-title {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #1A1713;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .souq-card-title,
+body.dark-theme .souq-card-title {
+  color: #F8FAFC;
+}
+
+.souq-card-specs {
+  margin: 0;
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #78716C;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .souq-card-specs,
+body.dark-theme .souq-card-specs {
+  color: #94A3B8;
+}
+
+.souq-spec-sep {
+  opacity: 0.45;
+}
+
+.souq-card-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+
+.souq-card-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  color: #B48426;
+  font-weight: 900;
+}
+
+.souq-price-num {
+  font-size: 1.06rem;
+  line-height: 1.1;
+  letter-spacing: -0.2px;
+  font-family: system-ui, -apple-system, 'Cairo', sans-serif;
+}
+
+.souq-price-curr {
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.souq-price-per-gram {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #9A752A;
+  background: rgba(196, 155, 67, 0.12);
+  padding: 1px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .souq-price-per-gram,
+body.dark-theme .souq-price-per-gram {
+  color: #E8C670;
+  background: rgba(212, 175, 55, 0.16);
+}
+
+.souq-card-footer {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: #7B7368;
+}
+
+[data-theme="dark"] .souq-card-footer,
+body.dark-theme .souq-card-footer {
+  color: #94A3B8;
+}
+
+.souq-card-time {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.souq-card-city {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #4D463D;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .souq-card-city,
+body.dark-theme .souq-card-city {
+  color: #CBD5E1;
+}
+
+/* --------------------------------------------------------------------------
+   5. BOTTOM NAVIGATION BAR WITH ELEVATED CENTER GOLD FAB
+   -------------------------------------------------------------------------- */
+.mobile-souq-bottom-nav {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-top: 1px solid rgba(218, 206, 186, 0.55) !important;
+  box-shadow: 0 -6px 24px rgba(45, 35, 15, 0.07) !important;
+  padding: 6px 6px max(10px, env(safe-area-inset-bottom, 10px)) !important;
+  overflow: visible !important;
+}
+
+[data-theme="dark"] .mobile-souq-bottom-nav,
+body.dark-theme .mobile-souq-bottom-nav {
+  background: rgba(18, 21, 30, 0.98) !important;
+  border-top-color: rgba(212, 175, 55, 0.22) !important;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.5) !important;
+}
+
+.mobile-souq-bottom-nav .mobile-nav-item {
+  color: #57606F;
+  gap: 4px;
+  min-height: 46px;
+}
+
+.mobile-souq-bottom-nav .mobile-nav-item.active {
+  color: #B48426;
+}
+
+.mobile-souq-bottom-nav .mobile-nav-item .nav-text {
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.mobile-nav-publish-item {
+  position: relative;
+  overflow: visible !important;
+}
+
+.mobile-souq-fab-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D1A64D 0%, #A97D26 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -18px;
+  margin-bottom: 1px;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 6px 16px rgba(179, 134, 40, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="dark"] .mobile-souq-fab-circle,
+body.dark-theme .mobile-souq-fab-circle {
+  border-color: #12151E;
+}
+
+.mobile-nav-publish-item:active .mobile-souq-fab-circle {
+  transform: scale(0.92);
+}
+
+.mobile-souq-fab-label {
+  color: #3B3224;
+  font-weight: 800 !important;
+}
+
+[data-theme="dark"] .mobile-souq-fab-label,
+body.dark-theme .mobile-souq-fab-label {
+  color: #F3DC9B;
+}
+
+/* Compact phone screen refinements (<= 380px) */
+@media (max-width: 380px) {
+  .mobile-souq-metals-banner {
+    margin: 10px 10px 12px;
+    padding: 10px 10px;
+    gap: 5px;
+  }
+  .souq-metal-val {
+    font-size: 0.96rem;
+  }
+  .souq-gold-bars-img {
+    width: 26px;
+  }
+  .souq-metal-graphic {
+    width: 25px;
+    height: 21px;
+  }
+  .souq-live-time {
+    font-size: 0.56rem;
+  }
+  .mobile-avito-products-container.mode-grid {
+    gap: 8px !important;
+    padding: 4px 10px 92px !important;
+  }
+  .souq-card-title {
+    font-size: 0.82rem;
+  }
+  .souq-price-num {
+    font-size: 0.96rem;
+  }
+  .souq-card-specs {
+    font-size: 0.63rem;
+  }
+}
