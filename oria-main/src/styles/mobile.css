@@ -4770,3 +4770,23 @@ body.dark-theme .mobile-souq-fab-label {
     font-size: 0.63rem;
   }
 }
+
+
+/* Auth-locked disabled states for Publish & Messages when user is not logged in */
+.mobile-souq-bottom-nav .mobile-nav-item.is-auth-locked,
+.mobile-souq-icon-btn.is-auth-locked {
+  opacity: 0.42;
+  cursor: not-allowed !important;
+  pointer-events: none;
+  filter: grayscale(0.85);
+}
+
+.mobile-souq-fab-circle.is-locked {
+  background: linear-gradient(135deg, #CBD5E1 0%, #94A3B8 100%) !important;
+  box-shadow: 0 3px 10px rgba(100, 116, 139, 0.22) !important;
+}
+
+.mobile-nav-item.is-auth-locked .mobile-souq-fab-label,
+.mobile-nav-item.is-auth-locked .nav-text {
+  color: #94A3B8 !important;
+}

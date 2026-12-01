@@ -14,6 +14,7 @@ export default function MobileBottomNav({
   const { user } = useAuth();
   const { lang } = useLanguage();
   const isAr = lang === 'ar';
+  const isAuthenticated = Boolean(user && user.id);
 
   return (
     <nav className="mobile-avito-bottom-nav mobile-souq-bottom-nav" dir={isAr ? 'rtl' : 'ltr'} aria-label={isAr ? 'شريط التنقل السفلي' : 'Navigation mobile'}>
@@ -73,14 +74,20 @@ export default function MobileBottomNav({
         <span className="nav-text">{isAr ? 'البحث' : 'Recherche'}</span>
       </button>
 
-      {/* 3. إضافة عرض / Publier (Prominent Center Gold FAB) */}
+      {/* 3. إضافة عرض / Publier (Prominent Center Gold FAB — active only when logged in) */}
       <button
         type="button"
-        className="mobile-nav-item mobile-nav-publish-item"
-        onClick={() => onOpenSell && onOpenSell()}
+        className={`mobile-nav-item mobile-nav-publish-item ${!isAuthenticated ? 'is-auth-locked' : ''}`}
+        disabled={!isAuthenticated}
+        aria-disabled={!isAuthenticated}
+        onClick={() => {
+          if (!isAuthenticated) return;
+          onOpenSell && onOpenSell();
+        }}
         aria-label={isAr ? 'إضافة عرض' : 'Publier'}
+        title={!isAuthenticated ? (isAr ? 'سجّل الدخول لتفعيل إضافة عرض' : 'Connectez-vous pour publier une offre') : (isAr ? 'إضافة عرض' : 'Publier')}
       >
-        <span className="mobile-souq-fab-circle" aria-hidden="true">
+        <span className={`mobile-souq-fab-circle ${!isAuthenticated ? 'is-locked' : ''}`} aria-hidden="true">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
             <line x1="12" y1="5" x2="12" y2="19" />
             <line x1="5" y1="12" x2="19" y2="12" />
@@ -89,11 +96,14 @@ export default function MobileBottomNav({
         <span className="nav-text mobile-souq-fab-label">{isAr ? 'إضافة عرض' : 'Publier'}</span>
       </button>
 
-      {/* 4. المراسلة / Messages */}
+      {/* 4. المراسلة / Messages (active only when logged in) */}
       <button
         type="button"
-        className={`mobile-nav-item ${activeTab === 'chat' ? 'active' : ''}`}
+        className={`mobile-nav-item ${activeTab === 'chat' && isAuthenticated ? 'active' : ''} ${!isAuthenticated ? 'is-auth-locked' : ''}`}
+        disabled={!isAuthenticated}
+        aria-disabled={!isAuthenticated}
         onClick={() => {
+          if (!isAuthenticated) return;
           if (onOpenChat) {
             onOpenChat();
           } else {
@@ -101,6 +111,7 @@ export default function MobileBottomNav({
           }
         }}
         aria-label={isAr ? 'المراسلة' : 'Messages'}
+        title={!isAuthenticated ? (isAr ? 'سجّل الدخول لتفعيل المراسلة' : 'Connectez-vous pour accéder à la messagerie') : (isAr ? 'المراسلة' : 'Messages')}
       >
         <span className="nav-icon-wrap">
           <svg
@@ -108,15 +119,15 @@ export default function MobileBottomNav({
             height="22"
             viewBox="0 0 24 24"
             fill="none"
-            stroke={activeTab === 'chat' ? '#B98C2F' : '#57606F'}
+            stroke={!isAuthenticated ? '#94A3B8' : (activeTab === 'chat' ? '#B98C2F' : '#57606F')}
             strokeWidth="1.85"
             strokeLinecap="round"
             strokeLinejoin="round"
           >
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            <circle cx="8.5" cy="12" r="0.8" fill={activeTab === 'chat' ? '#B98C2F' : '#57606F'} />
-            <circle cx="12" cy="12" r="0.8" fill={activeTab === 'chat' ? '#B98C2F' : '#57606F'} />
-            <circle cx="15.5" cy="12" r="0.8" fill={activeTab === 'chat' ? '#B98C2F' : '#57606F'} />
+            <circle cx="8.5" cy="12" r="0.8" fill={!isAuthenticated ? '#94A3B8' : (activeTab === 'chat' ? '#B98C2F' : '#57606F')} />
+            <circle cx="12" cy="12" r="0.8" fill={!isAuthenticated ? '#94A3B8' : (activeTab === 'chat' ? '#B98C2F' : '#57606F')} />
+            <circle cx="15.5" cy="12" r="0.8" fill={!isAuthenticated ? '#94A3B8' : (activeTab === 'chat' ? '#B98C2F' : '#57606F')} />
           </svg>
         </span>
         <span className="nav-text">{isAr ? 'المراسلة' : 'Messages'}</span>

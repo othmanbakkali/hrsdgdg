@@ -100,6 +100,7 @@ export default function MobileTopBar({
 }) {
   const { lang } = useLanguage();
   const isAr = lang === 'ar';
+  const isAuthenticated = Boolean(user && user.id);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -165,13 +166,18 @@ export default function MobileTopBar({
       <header className={`mobile-souq-header ${isScrolled ? 'is-scrolled' : ''}`} dir={isAr ? 'rtl' : 'ltr'}>
         {/* 1. Top Brand Bar: Chat (Start) | Diamond Logo + Brand Title (Center) | Bell/Menu (End) */}
         <div className="mobile-souq-top-row">
-          {/* Start Button (Right in RTL): Messages / Chat */}
+          {/* Start Button (Right in RTL): Messages / Chat (active only when logged in) */}
           <button
             type="button"
-            className="mobile-souq-icon-btn"
-            onClick={() => onOpenChat ? onOpenChat() : setIsMenuOpen(true)}
+            className={`mobile-souq-icon-btn ${!isAuthenticated ? 'is-auth-locked' : ''}`}
+            disabled={!isAuthenticated}
+            aria-disabled={!isAuthenticated}
+            onClick={() => {
+              if (!isAuthenticated) return;
+              onOpenChat && onOpenChat();
+            }}
             aria-label={isAr ? 'المراسلة' : 'Messages'}
-            title={isAr ? 'المراسلة' : 'Messages'}
+            title={!isAuthenticated ? (isAr ? 'سجّل الدخول لتفعيل المراسلة' : 'Connectez-vous pour accéder aux messages') : (isAr ? 'المراسلة' : 'Messages')}
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />

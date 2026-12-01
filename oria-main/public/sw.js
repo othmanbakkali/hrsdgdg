@@ -1,5 +1,5 @@
-const CACHE_NAME = 'oria-pwa-v32';
-const API_CACHE_NAME = 'oria-pwa-api-v32';
+const CACHE_NAME = 'oria-pwa-v33';
+const API_CACHE_NAME = 'oria-pwa-api-v33';
 
 const PRECACHE_URLS = [
   '/',

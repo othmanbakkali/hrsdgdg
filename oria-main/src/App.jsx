@@ -317,6 +317,7 @@ function MainLayout() {
   };
 
   const handleOpenChatWithSeller = (product) => {
+    if (!user || !user.id) return;
     setChatTargetProduct(product);
     setIsChatDrawerOpen(true);
   };
@@ -332,8 +333,10 @@ function MainLayout() {
     } else if (tab === 'explore') {
       setActiveView('marketplace');
     } else if (tab === 'sell') {
+      if (!user || !user.id) return;
       setIsSellModalOpen(true);
     } else if (tab === 'chat') {
+      if (!user || !user.id) return;
       setIsChatDrawerOpen(true);
     } else if (tab === 'account') {
       if (!user) {
@@ -379,9 +382,15 @@ function MainLayout() {
           onClearSearch={() => setSearchQuery('')}
           onOpenFilterSheet={() => setIsFilterSheetOpen(true)}
           activeFiltersCount={activeFiltersCount}
-          onOpenChat={() => setIsChatDrawerOpen(true)}
+          onOpenChat={() => {
+            if (!user || !user.id) return;
+            setIsChatDrawerOpen(true);
+          }}
           onOpenAI={() => setIsAIOpen(true)}
-          onOpenSell={() => setIsSellModalOpen(true)}
+          onOpenSell={() => {
+            if (!user || !user.id) return;
+            setIsSellModalOpen(true);
+          }}
           onOpenGoldModal={() => setIsGoldModalOpen(true)}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
           saleUniverse={saleUniverse}
@@ -809,10 +818,16 @@ function MainLayout() {
         <MobileBottomNav 
           activeTab={mobileNavTab}
           onChangeTab={handleMobileNavTabChange}
-          onOpenSell={() => setIsSellModalOpen(true)}
+          onOpenSell={() => {
+            if (!user || !user.id) return;
+            setIsSellModalOpen(true);
+          }}
           onOpenFinder={() => setIsFinderOpen(true)}
           onOpenFilterSheet={() => setIsFilterSheetOpen(true)}
-          onOpenChat={() => setIsChatDrawerOpen(true)}
+          onOpenChat={() => {
+            if (!user || !user.id) return;
+            setIsChatDrawerOpen(true);
+          }}
           onOpenMobileApp={() => setIsMobileAppModalOpen(true)}
         />
       </div>
